@@ -20,6 +20,7 @@ public class TestProducto {
     public static void main(String[] args) {
 
         TestProducto t = new TestProducto();
+        t.insertar();
         t.listar();
 
     }
@@ -39,5 +40,21 @@ public class TestProducto {
             System.out.println("no hay productos");
         }
 
+    }
+    public void insertar(){
+        Producto p = new Producto();
+        p.setNombre("teclado mecanico");
+        p.setDescripcion("Retroiluminado ");
+        p.setPrecio(56.99);
+        p.setStock(20);
+        p.setImagen("/resouces/img/teclado.jpg");
+        boolean result = dao.insert(p);
+        if (result) {
+            System.out.println("Producto Insertado");
+            
+        }else{
+            System.out.println("Error");
+        }
+        
     }
 }
