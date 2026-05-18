@@ -27,12 +27,12 @@ public class PersonaDaoImpl implements IPersona {
 
     @Override
     public int insert(Persona p, Usuario u) {
-PreparedStatement st;
+        PreparedStatement st;
         String query = null;
         ResultSet rs;
-        int id_persona =0;
-        int r =0;
-        
+        int id_persona = 0;
+        int r = 0;
+
         try {
             query = "INSERT INTO persona(nombre,email,direccion,telefono) VALUES(?, ?, ?, ?)";
             cn = ConexionSingleton.getConnection();
@@ -41,48 +41,46 @@ PreparedStatement st;
             st.setString(2, p.getEmail());
             st.setString(3, p.getDireccion());
             st.setString(4, p.getTelefono());
-            r=st.executeUpdate();
-            
-            
-            if (r !=0) {
-                rs= st.getGeneratedKeys();
+            r = st.executeUpdate();
+
+            if (r != 0) {
+                rs = st.getGeneratedKeys();
                 if (rs.next()) {
                     //linea que devuelve el id de la persona creada
                     id_persona = rs.getInt(1);
                     System.out.println("id_persona:" + id_persona);
                 }
-                if (id_persona >0) {
+                if (id_persona > 0) {
                     u.setRol(Rol.CLIENTE);
-                    String  hashpassword = u.HashPassword(u.getPassword());
+                    String hashpassword = u.HashPassword(u.getPassword());
                     query = "INSERT INTO usuarios(usuario,password,rol,id_persona) VALUES(?, ?, ?, ?)";
                     st = cn.prepareStatement(query);
                     st.setString(1, p.getEmail());
                     st.setString(2, hashpassword);
                     st.setString(3, u.getRol().name());
-                    st.setInt(4,id_persona);
+                    st.setInt(4, id_persona);
                     r = st.executeUpdate();
-                }else{
+                } else {
                     System.out.println("Error al agregar una persona");
                 }
             }
-            
+
         } catch (Exception e) {
             System.out.println("Error al agregar" + e.getMessage());
             try {
                 cn.rollback();
             } catch (Exception ex) {
-                  System.out.println("Error del rollback" + e.getMessage());
+                System.out.println("Error del rollback" + e.getMessage());
             }
-        } finally{
+        } finally {
             if (cn != null) {
-                try { 
+                try {
                 } catch (Exception ex) {
                 }
             }
-    }
+        }
         return r;
     }
-    
 
     @Override
     public boolean update(Persona p) {

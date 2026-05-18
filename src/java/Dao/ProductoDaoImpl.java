@@ -268,7 +268,7 @@ boolean flag = false;
 
         try {
 
-            query = "UPDATE productos SET nombre=?, descripcion=?, precio=?, stock=? "
+            query = " UPDATE productos SET nombre=?, descripcion=?, precio=?, stock=?, imagen=? "
                     + "WHERE id_producto=?";
 
             cn = ConexionSingleton.getConnection();
@@ -279,10 +279,10 @@ boolean flag = false;
             st.setString(2, p.getDescripcion());
             st.setDouble(3, p.getPrecio());
             st.setInt(4, p.getStock());
-            st.setInt(5, p.getId_producto());
+            st.setString(5, p.getImagen());
+            st.setInt(6, p.getId_producto());
 
             st.executeUpdate();
-
             flag = true;
 
         } catch (Exception e) {
