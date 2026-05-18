@@ -65,153 +65,8 @@ public class ProductoDaoImpl implements IProducto {
         return lista;
 
     }
-
-    @Override
-    public boolean updateStock(int id, int stock) {
-boolean flag = false;
-        PreparedStatement st;
-        String query = null;
-
-        try {
-
-            query = "UPDATE productos SET stock=? WHERE id_producto=?";
-
-            cn = ConexionSingleton.getConnection();
-
-            st = cn.prepareStatement(query);
-
-            st.setInt(1, stock);
-            st.setInt(2, id);
-
-            st.executeUpdate();
-
-            flag = true;
-
-        } catch (Exception e) {
-
-            System.out.println("Error al actualizar stock " + e.getMessage());
-
-            try {
-                cn.rollback();
-            } catch (Exception ex) {
-            }
-
-            flag = false;
-
-        } finally {
-
-            if (cn != null) {
-                try {
-                    cn.close();
-                } catch (Exception ex) {
-                    System.out.println("Error al cerrar conexion");
-                }
-            }
-        }
-
-        return flag;
-    }
-
-    @Override
-    public Producto SearchById(Producto p) {
-        Producto pr = null;
-        PreparedStatement st;
-        ResultSet rs;
-        String query = null;
-
-        try {
-
-            query = "SELECT * FROM productos WHERE id_producto=?";
-
-            cn = ConexionSingleton.getConnection();
-
-            st = cn.prepareStatement(query);
-
-            st.setInt(1, p.getId_producto());
-
-            rs = st.executeQuery();
-
-            if (rs.next()) {
-
-                pr = new Producto();
-
-                pr.setId_producto(rs.getInt("id_producto"));
-                pr.setNombre(rs.getString("nombre"));
-                pr.setDescripcion(rs.getString("descripcion"));
-                pr.setPrecio(rs.getDouble("precio"));
-                pr.setStock(rs.getInt("stock"));
-
-            }
-
-        } catch (Exception e) {
-
-            System.out.println("Error al buscar producto " + e.getMessage());
-
-            try {
-                cn.rollback();
-            } catch (Exception ex) {
-            }
-
-        } finally {
-
-            if (cn != null) {
-                try {
-
-                } catch (Exception ex) {
-                    System.out.println("Error al cerrar conexion");
-                }
-            }
-        }
-
-        return pr;
-    }
-
-    @Override
-    public boolean delet(int id) {
- boolean flag = false;
-        PreparedStatement st;
-        String query = null;
-
-        try {
-
-            query = "DELETE FROM productos WHERE id_producto=?";
-
-            cn = ConexionSingleton.getConnection();
-
-            st = cn.prepareStatement(query);
-
-            st.setInt(1, id);
-
-            st.executeUpdate();
-
-            flag = true;
-
-        } catch (Exception e) {
-
-            System.out.println("Error al eliminar producto " + e.getMessage());
-
-            try {
-                cn.rollback();
-            } catch (Exception ex) {
-            }
-
-            flag = false;
-
-        } finally {
-
-            if (cn != null) {
-                try {
-
-                } catch (Exception ex) {
-                    System.out.println("Error al cerrar conexion");
-                }
-            }
-        }
-
-        return flag;
-    }
-
-    @Override
+    
+     @Override
     public boolean insert(Producto p) {
         boolean flag = false;
         PreparedStatement st;
@@ -259,8 +114,8 @@ boolean flag = false;
 
         return flag;
     }
-
-    @Override
+    
+     @Override
     public boolean update(Producto p) {
         boolean flag = false;
         PreparedStatement st;
@@ -309,5 +164,144 @@ boolean flag = false;
 
         return flag;
     }
+
+    @Override
+    public boolean updateStock(int id, int stock) {
+        boolean flag = false;
+        PreparedStatement st;
+        String query = null;
+
+        try {
+
+            query = "UPDATE productos SET stock=? WHERE id_producto=?";
+
+            cn = ConexionSingleton.getConnection();
+
+            st = cn.prepareStatement(query);
+
+            st.setInt(1, stock);
+            st.setInt(2, id);
+
+            st.executeUpdate();
+
+            flag = true;
+
+        } catch (Exception e) {
+
+            System.out.println("Error al actualizar stock " + e.getMessage());
+
+            try {
+                cn.rollback();
+            } catch (Exception ex) {
+            }
+
+            flag = false;
+
+        } finally {
+
+            if (cn != null) {
+                try {
+                    cn.close();
+                } catch (Exception ex) {
+                    System.out.println("Error al cerrar conexion");
+                }
+            }
+        }
+
+        return flag;
+    }
+
+    @Override
+    public Producto SearchById(int id) {
+        Producto pr = null;
+        PreparedStatement st;
+        ResultSet rs;
+        String query = null;
+
+        try {
+            query = "SELECT * FROM productos WHERE id_producto=?";
+            cn = ConexionSingleton.getConnection();
+            st = cn.prepareStatement(query);
+            st.setInt(1, id);
+            rs = st.executeQuery();
+            if (rs.next()) {
+
+                pr = new Producto();
+
+                pr.setId_producto(rs.getInt("id_producto"));
+                pr.setNombre(rs.getString("nombre"));
+                pr.setDescripcion(rs.getString("descripcion"));
+                pr.setPrecio(rs.getDouble("precio"));
+                pr.setStock(rs.getInt("stock"));
+                pr.setImagen(rs.getString("imagen"));
+
+            }
+
+        } catch (Exception e) {
+
+            System.out.println("Error al buscar producto " + e.getMessage());
+
+            try {
+                cn.rollback();
+            } catch (Exception ex) {
+            }
+
+        } finally {
+
+            if (cn != null) {
+                try {
+
+                } catch (Exception ex) {
+                    System.out.println("Error al cerrar conexion");
+                }
+            }
+        }
+
+        return pr;
+    }
+
+    @Override
+    public boolean delet(int id) {
+        boolean flag = false;
+        PreparedStatement st;
+        String query = null;
+
+        try {
+
+            query = "DELETE FROM productos WHERE id_producto=?";
+            cn = ConexionSingleton.getConnection();
+            st = cn.prepareStatement(query);
+            st.setInt(1, id);
+            st.executeUpdate();
+            flag = true;
+
+        } catch (Exception e) {
+
+            System.out.println("Error al eliminar producto " + e.getMessage());
+
+            try {
+                cn.rollback();
+            } catch (Exception ex) {
+            }
+
+            flag = false;
+
+        } finally {
+
+            if (cn != null) {
+                try {
+
+                } catch (Exception ex) {
+                    System.out.println("Error al cerrar conexion");
+                }
+            }
+        }
+
+        return flag;
+    }
+
+   
+
+   
 
 }

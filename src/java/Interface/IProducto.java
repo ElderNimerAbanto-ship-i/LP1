@@ -16,7 +16,7 @@ public interface IProducto {
     public List<Producto> lista();
     public boolean insert(Producto p);
     public boolean update(Producto p);
-    public Producto SearchById(Producto p);
+    public Producto SearchById(int id);
     public boolean delet(int id );
     public boolean updateStock(int id, int stock);
     

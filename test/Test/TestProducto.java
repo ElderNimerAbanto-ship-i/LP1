@@ -21,7 +21,11 @@ public class TestProducto {
 
         TestProducto t = new TestProducto();
         t.insertar();
-        t.listar();
+        //t.Buscar();
+        //t.Actualizar();
+        //t.ActualizarStock();
+        //t.listar();
+        //t.Eliminar();
 
     }
 
@@ -57,6 +61,55 @@ public class TestProducto {
         }
         
     } public static void Actualizar(){
+      Producto p = new Producto();
+        p.setNombre("Arroz Añejo");
+        p.setDescripcion("mas agradable ");
+        p.setPrecio(4);
+        p.setStock(100);
+        p.setImagen("/resouces/img/teclado.jpg");
+        p.setId_producto(1);
+        boolean result = dao.insert(p);
+        if (result) {
+            System.out.println("Producto Actualizado");
+            
+        }else{
+            System.out.println("Error");
+        }  
         
+    } 
+    public static void Buscar(){
+        Producto pr = dao.SearchById(4);
+        
+        if (pr !=null) {
+            System.out.println("producto encontrado");
+            System.out.println("ID:"+pr.getId_producto());
+            System.out.println("Nombre"+pr.getNombre());
+            System.out.println("Descripcion"+pr.getDescripcion());
+            System.out.println("Precio"+pr.getPrecio());
+            System.out.println("Stock"+pr.getStock());
+            System.out.println("Ruta Img"+pr.getImagen());
+        }else{
+            System.out.println("no hay registros");
+    }
+    }
+    
+    public static void Eliminar(){
+        boolean result = dao.delet(3);
+        
+        if (result) {
+            System.out.println("Eliminado");
+        }else{
+            System.out.println("no se elimino");
+        }
+    }
+    
+    public static void ActualizarStock(){
+         boolean result = dao.updateStock(4,200);
+        
+        if (result) {
+            System.out.println("Eliminado");
+        }else{
+            System.out.println("no se elimino");
+        }
     }
 }
