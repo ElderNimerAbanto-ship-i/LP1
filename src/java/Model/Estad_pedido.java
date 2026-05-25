@@ -8,6 +8,10 @@ package Model;
  *
  * @author USUARIO
  */
-public class Estad_pedido {
-    
+public enum Estad_pedido {
+    PENDIENTE,
+    PROCESADO,
+    ENVIADO,
+    ENTREGADO,
+    CANCELADO
 }
